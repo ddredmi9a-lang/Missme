@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChickiePie // Official Store & Credit</title>
+
+    <!-- FONTS: จับคู่ฟอนต์อังกฤษสุดหรูกับฟอนต์ไทยที่อ่านง่ายทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Italiana&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= ROOT VARIABLES (คุมโทนสีเดียวกันทั้งเว็บ) ================= */
+        :root {
+            --c-void: #0d0b12;
+            --c-plum: #16121d;
+            --c-wine: #2a1b2e;
+            --c-wine-light: #432b4a;
+            --c-silver: #e2e8f0;
+            --c-silver-muted: #94a3b8;
+            --c-accent: #c084fc;
+            --c-gold: #fbbf24;
+            --c-success: #34d399;
+            --glass-dark: rgba(20, 16, 28, 0.85);
+            --border-subtle: rgba(226, 232, 240, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--c-void);
+            color: var(--c-silver);
+            font-family: 'Anuphan', 'Prompt', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ================= STICKY NAVIGATION (แถบเมนูด้านบน) ================= */
+        .sticky-nav {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99999;
+            background: rgba(13, 11, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.18);
+            border-radius: 50px;
+            padding: 6px 10px;
+            display: flex;
+            gap: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+            white-space: nowrap;
+        }
+
+        .sticky-nav a {
+            color: var(--c-silver-muted);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 7px 16px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .sticky-nav a:hover, .sticky-nav a:active {
+            background: linear-gradient(135deg, var(--c-wine), var(--c-wine-light));
+            color: #fff;
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.25);
+        }
+
+        /* เส้นคั่นเชื่อมระหว่างโซนให้ดูลื่นไหล */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--c-wine-light), var(--c-silver-muted), var(--c-wine-light), transparent);
+            opacity: 0.35;
+        }
+
+        /* ================= SECTION 1: HOME (CHICKIEPIE) ================= */
+        #sec-home {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--c-void);
+            background-image: 
+                radial-gradient(circle at 50% 15%, rgba(67, 43, 74, 0.35) 0%, transparent 55%),
+                radial-gradient(var(--c-wine) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 85px 16px 60px;
+            overflow: hidden;
+        }
+
+        #snow-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .main-deck {
+            width: 100%;
+            max-width: 1280px;
+            display: grid;
+            grid-template-columns: 330px 1fr 380px;
+            gap: 24px;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(226, 232, 240, 0.22)); }
+            50% { transform: scale(1.02); filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.38)); }
+        }
+
+        .col-left { animation: float 6s ease-in-out infinite; }
+        .col-center { animation: float 8s ease-in-out infinite; animation-delay: 1s; }
+        .col-right { animation: float 7s ease-in-out infinite; animation-delay: 0.5s; }
+
+        .profile-area {
+            position: relative;
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 18px;
+        }
+
+        .render-float {
+            position: absolute;
+            top: 0; width: 260px; height: 275px;
+            background: url('https://res.cloudinary.com/dyp12qapq/image/upload/v1796400464/Photoroom_25691204_230542_uxoe4c.jpg') center center no-repeat;
+            background-size: cover;
+            border-radius: 30px;
+            z-index: 1;
+            animation: breathe 5s ease-in-out infinite;
+            -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .profile-text { z-index: 2; text-align: center; width: 100%; }
+        .profile-text h2 { 
+            font-family: 'Italiana', serif; 
+            font-size: 40px; 
+            margin: 0; 
+            color: #fff; 
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .profile-text p { 
+            font-size: 12px; 
+            letter-spacing: 0.8px; 
+            color: var(--c-silver-muted); 
+            margin: 6px 0 8px;
+            font-style: italic;
+        }
+
+        .box {
+            background: var(--glass-dark);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--c-wine);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 5px 5px 0px var(--c-wine);
+            position: relative;
+            margin-bottom: 18px;
+            transition: 0.3s ease;
+        }
+        .box:hover { border-color: var(--c-silver-muted); }
+
+        .label {
+            position: absolute; top: -11px; left: 20px;
+            background: var(--c-silver); color: var(--c-void);
+            padding: 2px 12px; border-radius: 10px;
+            font-family: 'Cinzel', serif; font-size: 10px; font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .col-center {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .gif-bubble {
+            background: var(--c-plum);
+            border: 1px solid var(--c-wine-light);
+            border-radius: 22px;
+            padding: 7px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .gif-bubble img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+
+        /* Spotify Playlist Selector */
+        .spotify-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .sp-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--c-silver);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .sp-btn:hover, .sp-btn.active {
+            background: rgba(192, 132, 252, 0.16);
+            border-color: var(--c-accent);
+            color: #fff;
+        }
+
+        /* ================= SECTION 2: PAYMENTS (HIGURAMA) ================= */
+        #sec-payment {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 50%, #1c1427 0%, var(--c-void) 75%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 85px 16px 70px;
+            overflow: hidden;
+        }
+
+        .section-header-badge {
+            text-align: center;
+            margin-bottom: 24px;
+            z-index: 20;
+        }
+        .section-header-badge span {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--c-accent);
+            text-transform: uppercase;
+            display: block;
+        }
+        .section-header-badge h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin: 4px 0 0;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #fff, var(--c-silver-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pay-card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 880px;
+            min-height: 540px;
+            background: linear-gradient(145deg, rgba(28, 21, 38, 0.9) 0%, rgba(15, 12, 20, 0.96) 100%);
+            border: 1px solid var(--c-wine-light);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(192, 132, 252, 0.06);
+            border-radius: 26px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 25px;
+        }
+
+        .bg-watermark {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 115px;
+            font-weight: 600;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.04);
+            white-space: nowrap;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .pay-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .top-label-dark {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--c-silver);
+            letter-spacing: 3px;
+            background: rgba(255,255,255,0.06);
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .sub-motto-dark {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--c-silver-muted);
+        }
+
+        .pay-center-visual {
+            position: relative;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            margin: 10px 0;
+        }
+
+        .pay-character-img {
+            height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 30px rgba(192, 132, 252, 0.25));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* กล่องแก้วใสสำหรับข้อมูลเลขบัญชี (UX ออกแบบมาให้กดคัดลอกง่ายที่สุด) */
+        .payment-glass-box {
+            position: relative;
+            z-index: 15;
+            background: rgba(13, 11, 18, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 232, 240, 0.16);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .acc-holder-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .acc-holder-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .verified-badge {
+            font-size: 11px;
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--c-success);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .bank-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .bank-row:last-child { margin-bottom: 0; }
+        .bank-row:hover { border-color: var(--c-accent); background: rgba(255, 255, 255, 0.05); }
+
+        .bank-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bank-title {
+            font-size: 11px;
+            color: var(--c-silver-muted);
+            font-weight: 500;
+        }
+
+        .bank-number {
+            font-family: 'Prompt', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.8px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--c-wine), var(--c-wine-light));
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:active { transform: scale(0.95); }
+        .copy-btn.copied {
+            background: rgba(52, 211, 153, 0.2);
+            border-color: var(--c-success);
+            color: var(--c-success);
+        }
+
+        /* แถบด้านล่างของ Payment (แทนที่เครื่องเล่นเพลงเดิมด้วยแถบแจ้งโอน/สถานะ) */
+        .pay-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .slip-notice-pill {
+            background: rgba(192, 132, 252, 0.12);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            color: var(--c-silver);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thx-note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-style: italic;
+            color: var(--c-silver-muted);
+        }
+
+        /* ================= SECTION 3: CREDIT & REVIEWS ================= */
+        #sec-credit {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--c-void);
+            background-image: radial-gradient(circle at 50% 85%, rgba(42, 27, 46, 0.45) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 85px 16px 90px;
+        }
+
+        .credit-container {
+            width: 100%;
+            max-width: 820px;
+            background: var(--glass-dark);
+            border: 1px solid var(--c-wine);
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            padding: 28px 22px;
+            position: relative;
+        }
+
+        /* โพลารอยด์คู่ 2 ใบ (ปรับโทนสีให้เข้ากับธีมมืด) */
+        .dark-polaroids {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .d-pol {
+            width: 125px;
+            background: #1d1826;
+            border: 1px solid var(--c-wine-light);
+            padding: 8px 8px 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .d-pol img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .pol-left { transform: rotate(-4deg); }
+        .pol-right { transform: rotate(4deg); }
+        .d-pol:hover { transform: rotate(0deg) scale(1.04); border-color: var(--c-silver); }
+
+        /* แถบข้อความวิ่งฝากบวกเครดิต */
+        .credit-marquee-bar {
+            background: linear-gradient(90deg, var(--c-wine), #231830, var(--c-wine));
+            border: 1px solid var(--c-wine-light);
+            color: var(--c-silver);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* รายการกล่องรีวิว (Reviews List) */
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: 0.3s;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-card:hover {
+            border-color: var(--c-wine-light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .rev-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--c-wine-light);
+            flex-shrink: 0;
+        }
+
+        .rev-content {
+            flex: 1;
+        }
+
+        .rev-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .rev-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .rev-stars {
+            color: var(--c-gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .rev-text {
+            font-size: 13px;
+            color: var(--c-silver);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* ฟอร์มสำหรับลูกค้าเขียนรีวิว & ให้ดาว */
+        .review-form-box {
+            background: rgba(13, 11, 18, 0.8);
+            border: 1px solid var(--c-wine-light);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .form-title {
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .star-rating-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .star-btn {
+            font-size: 24px;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .star-btn.active {
+            color: var(--c-gold);
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: #fff;
+            font-family: 'Anuphan', 'Prompt', sans-serif;
+            font-size: 13px;
+            margin-bottom: 12px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--c-accent);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .avatar-presets {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .preset-label {
+            font-size: 12px;
+            color: var(--c-silver-muted);
+        }
+
+        .preset-img {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .preset-img.selected, .preset-img:hover {
+            border-color: var(--c-accent);
+            transform: scale(1.1);
+        }
+
+        .submit-review-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--c-wine), var(--c-wine-light));
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 12px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(42, 27, 46, 0.6);
+        }
+
+        .submit-review-btn:hover {
+            border-color: var(--c-accent);
+            box-shadow: 0 6px 25px rgba(192, 132, 252, 0.35);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(20, 16, 28, 0.95);
+            border: 1px solid var(--c-success);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            z-index: 999999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ================= MOBILE RESPONSIVE ================= */
+        @media (max-width: 960px) {
+            .main-deck {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .col-left, .col-center, .col-right {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sticky-nav {
+                width: 92%;
+                justify-content: space-around;
+            }
+            .sticky-nav a {
+                font-size: 10px;
+                padding: 6px 10px;
+            }
+            .bg-watermark {
+                font-size: 64px;
+            }
+            .bank-number {
+                font-size: 14px;
+            }
+            .copy-btn {
+                padding: 7px 12px;
+                font-size: 11px;
+            }
+            .d-pol {
+                width: 110px;
+            }
+            .d-pol img {
+                height: 95px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเมนูนำทางด้านบน -->
+    <nav class="sticky-nav">
+        <a href="#sec-home">HOME</a>
+        <a href="#sec-payment">PAYMENT</a>
+        <a href="#sec-credit">CREDIT</a>
+    </nav>
+
+    <!-- =========================================================
+         โซนที่ 1: HOME (CHICKIEPIE)
+         ========================================================= -->
+    <section id="sec-home">
+        <canvas id="snow-canvas"></canvas>
+
+        <div class="main-deck">
+            <!-- ซ้าย: โปรไฟล์ & กล่องแนะนำตัว -->
+            <div class="col-left">
+                <div class="profile-area">
+                    <div class="render-float"></div>
+                    <div class="profile-text">
+                        <h2>ChickiePie</h2>
+                        <p>all reason aside i just can't deny, love that guy</p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <span class="label">about me</span>
+                    <div style="text-align:center; font-size:14px; color:#fff; padding-top:4px;">
+                        รับทำทุกอย่างที่อยากทำ
+                    </div>
+                </div>
+
+                <div class="box">
+                    <span class="label">other</span>
+                    <div style="font-size:12px; text-align:center; color:var(--c-silver-muted); font-style:italic; padding-top:4px;">
+                        "thx for support i listen all your comments and always improve myself"
+                    </div>
+                </div>
+            </div>
+
+            <!-- กลาง: รูป GIF 4 ช่อง -->
+            <div class="col-center">
+                <div class="gif-bubble">
+                    <img src="https://media3.giphy.com/media/uSoDr54W9M3uSBiTST/giphy.gif?cid=9b38fe91ekbcmu4tnj7ssyjyeq03qvxux7g7y5i4svxlz0n6&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="gif1">
+                </div>
+                <div class="gif-bubble">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" alt="gif2">
+                </div>
+                <div class="gif-bubble">
+                    <img src="https://media2.giphy.com/media/TrVla4Z2PYEkU/giphy.gif?cid=9b38fe91nutablcr59dbvcy4pdgejljprla8zio3qxlga2wp&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="gif3">
+                </div>
+                <div class="gif-bubble">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" alt="gif4">
+                </div>
+            </div>
+
+            <!-- ขวา: Guilty Playlist (Spotify Embed) & System Log -->
+            <div class="col-right">
+                <div class="box">
+                    <span class="label">Guilty Playlist</span>
+                    <div style="margin-top: 6px;">
+                        <iframe id="spotify-frame" style="border-radius:14px" src="https://open.spotify.com/embed/track/7MXVkk9YMctZqd1Srtv4MB?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    </div>
+                    <div class="spotify-tabs">
+                        <div class="sp-btn active" onclick="changeSpotifyTrack(this, '7MXVkk9YMctZqd1Srtv4MB')">
+                            <span>01 • Starboy</span>
+                            <span>▶</span>
+                        </div>
+                        <div class="sp-btn" onclick="changeSpotifyTrack(this, '7fBv7CLKzipRk6EC6TWHOB')">
+                            <span>02 • The Hills</span>
+                            <span>▶</span>
+                        </div>
+                        <div class="sp-btn" onclick="changeSpotifyTrack(this, '5QO79kh1waicV47BqGRL3g')">
+                            <span>03 • Save Your Tears</span>
+                            <span>▶</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box" style="margin-bottom:0;">
+                    <span class="label">System Log</span>
+                    <div style="font-size:12px; line-height:1.65; color:var(--c-silver-muted); text-align: justify; padding-top: 6px;">
+                        I used to think I would forever be a stranger to this land — that the moon was my true "home." 
+                        Now, I have an additional place to call home, and both my homes are now closer by.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         โซนที่ 2: PAYMENTS (HIGURAMA)
+         ========================================================= -->
+    <section id="sec-payment">
+        <!-- หัวข้อใหญ่ชัดเจนให้ลูกค้าเห็นทันที -->
+        <div class="section-header-badge">
+            <span>OFFICIAL CHANNELS</span>
+            <h2>PAYMENTS</h2>
+        </div>
+
+        <div class="pay-card-wrapper">
+            <div class="bg-watermark">i just can't deny</div>
+
+            <!-- แถบหัวการ์ด -->
+            <div class="pay-top-bar">
+                <div class="top-label-dark">✦ Higurama</div>
+                <div class="sub-motto-dark">FAST · SECURE · VERIFIED</div>
+            </div>
+
+            <!-- รูปตัวละครตรงกลาง -->
+            <div class="pay-center-visual">
+                <img src="https://res.cloudinary.com/dyp12qapq/image/upload/v1796400465/Photoroom_25691204_230527_ivn2is.png" class="pay-character-img" alt="Higurama">
+            </div>
+
+            <!-- กล่องแก้วใสข้อมูลบัญชี + ปุ่มคัดลอก -->
+            <div class="payment-glass-box">
+                <div class="acc-holder-header">
+                    <div>
+                        <div style="font-size:11px; color:var(--c-silver-muted);">ชื่อบัญชีผู้รับเงิน</div>
+                        <div class="acc-holder-name">นางสาวมั่น เริ่ด</div>
+                    </div>
+                    <span class="verified-badge">✔ บัญชีร้านค้าหลัก</span>
+                </div>
+
+                <!-- บัญชี 1: กสิกร -->
+                <div class="bank-row">
+                    <div class="bank-info">
+                        <span class="bank-title">ธนาคารกสิกรไทย (KBank)</span>
+                        <span class="bank-number" id="acc-kbank">xxx-xxxx-xxx</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('xxx-xxxx-xxx', this)">
+                        <span>คัดลอก</span>
+                    </button>
+                </div>
+
+                <!-- บัญชี 2: วอเลท -->
+                <div class="bank-row">
+                    <div class="bank-info">
+                        <span class="bank-title">TrueMoney Wallet</span>
+                        <span class="bank-number" id="acc-wallet">0123456789</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('0123456789', this)">
+                        <span>คัดลอก</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แถบด้านล่าง (แทนปุ่มเพลงด้วยป้ายแจ้งส่งสลิป) -->
+            <div class="pay-bottom-bar">
+                <div class="slip-notice-pill">
+                    <span>✦</span>
+                    <span>โอนแล้วอย่าลืมแนบสลิปเพื่อยืนยันคิวนะคะ</span>
+                </div>
+                <div class="thx-note">thx for support ♡</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         โซนที่ 3: CREDIT & CUSTOMER REVIEWS
+         ========================================================= -->
+    <section id="sec-credit">
+        <div class="section-header-badge">
+            <span>TRUST & FEEDBACK</span>
+            <h2>CREDIT</h2>
+        </div>
+
+        <div class="credit-container">
+            <!-- โพลารอยด์คู่ 2 ใบ -->
+            <div class="dark-polaroids">
+                <div class="d-pol pol-left">
+                    <img src="https://media3.giphy.com/media/uSoDr54W9M3uSBiTST/giphy.gif?cid=9b38fe91ekbcmu4tnj7ssyjyeq03qvxux7g7y5i4svxlz0n6&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="pol1">
+                </div>
+                <div class="d-pol pol-right">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" alt="pol2">
+                </div>
+            </div>
+
+            <!-- แถบข้อความวิ่งฝากบวกเครดิต -->
+            <div class="credit-marquee-bar">
+                <span>★</span>
+                <marquee scrollamount="4">ได้รับงานเรียบร้อยแล้ว ฝากแวะมาบวกเครดิต + ให้ดาวรีวิวเป็นกำลังใจให้ ChickiePie ด้านล่างนี้ได้เลยนะคะ ขอบคุณทุกการซัพพอร์ตมากๆ เลยค่า ♡</marquee>
+            </div>
+
+            <!-- กล่องแสดงรีวิว (Reviews List) -->
+            <div class="reviews-grid" id="reviews-list">
+                <!-- รีวิวตั้งต้น 1 -->
+                <div class="review-card">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" class="rev-avatar" alt="Review 1">
+                    <div class="rev-content">
+                        <div class="rev-header">
+                            <span class="rev-name">Review 1</span>
+                            <span class="rev-stars">★★★★★</span>
+                        </div>
+                        <p class="rev-text">งานไวมากกกก แม่ค้าน่ารักใจดี คุยง่ายสุดๆ ตรงบรีฟเป๊ะเลย ไว้มาอุดหนุนอีกแน่นอนค่า +100 เครดิต!</p>
+                    </div>
+                </div>
+
+                <!-- รีวิวตั้งต้น 2 -->
+                <div class="review-card">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" class="rev-avatar" alt="Review 2">
+                    <div class="rev-content">
+                        <div class="rev-header">
+                            <span class="rev-name">Review 2</span>
+                            <span class="rev-stars">★★★★★</span>
+                        </div>
+                        <p class="rev-text">บวกเครดิตให้เลยค่า ปลอดภัย 100% งานสวยละเอียดมาก ประทับใจสุดๆ ขอบคุณนะคะ ♡</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฟอร์มสำหรับให้ลูกค้าพิมพ์รีวิว & ใส่โปรไฟล์ & ให้ดาว -->
+            <div class="review-form-box">
+                <h3 class="form-title">✎ ฝากบวกเครดิต & รีวิวให้ร้าน</h3>
+
+                <!-- กดให้ดาว -->
+                <div class="star-rating-input" id="star-selector">
+                    <span style="font-size:12px; color:var(--c-silver-muted); margin-right:4px;">ให้คะแนน:</span>
+                    <span class="star-btn active" data-val="1">★</span>
+                    <span class="star-btn active" data-val="2">★</span>
+                    <span class="star-btn active" data-val="3">★</span>
+                    <span class="star-btn active" data-val="4">★</span>
+                    <span class="star-btn active" data-val="5">★</span>
+                </div>
+
+                <!-- เลือกรูปโปรไฟล์สำเร็จรูป หรือวางลิงก์รูปเอง -->
+                <div class="avatar-presets">
+                    <span class="preset-label">เลือกรูปโปรไฟล์:</span>
+                    <img src="https://media3.giphy.com/media/uSoDr54W9M3uSBiTST/giphy.gif?cid=9b38fe91ekbcmu4tnj7ssyjyeq03qvxux7g7y5i4svxlz0n6&ep=v1_gifs_search&rid=giphy.gif&ct=g" class="preset-img selected" onclick="selectPresetAvatar(this)" alt="av1">
+                    <img src="https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g" class="preset-img" onclick="selectPresetAvatar(this)" alt="av2">
+                    <img src="https://media2.giphy.com/media/TrVla4Z2PYEkU/giphy.gif?cid=9b38fe91nutablcr59dbvcy4pdgejljprla8zio3qxlga2wp&ep=v1_gifs_search&rid=giphy.gif&ct=g" class="preset-img" onclick="selectPresetAvatar(this)" alt="av3">
+                </div>
+
+                <input type="text" id="cust-avatar-url" class="form-input" placeholder="หรือวางลิงก์รูปโปรไฟล์ของคุณเอง (ไม่ใส่ก็ได้)...">
+                <input type="text" id="cust-name" class="form-input" placeholder="ชื่อของคุณ / @แอคเคาต์..." required>
+                <textarea id="cust-comment" class="form-textarea" rows="3" placeholder="เขียนข้อความบวกเครดิตหรือรีวิวความประทับใจตรงนี้ได้เลย..."></textarea>
+
+                <button class="submit-review-btn" onclick="addNewReview()">ส่งเครดิต / รีวิว</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- แจ้งเตือนเด้งด้านล่าง -->
+    <div id="toast">คัดลอกเรียบร้อยแล้ว!</div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        /* --- 1. SPOTIFY PLAYLIST SWITCHER --- */
+        function changeSpotifyTrack(btnElement, trackId) {
+            document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            const iframe = document.getElementById('spotify-frame');
+            iframe.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
+        }
+
+        /* --- 2. COPY BANK ACCOUNT WITH TOAST --- */
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`คัดลอก "${text}" เรียบร้อยแล้ว!`);
+                const originalHTML = btn.innerHTML;
+                btn.classList.add('copied');
+                btn.innerHTML = '<span>✔ คัดลอกแล้ว</span>';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            }).catch(() => {
+                showToast('คัดลอกไม่สำเร็จ กรุณากดค้างเพื่อคัดลอก');
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        /* --- 3. INTERACTIVE STAR RATING & REVIEW SYSTEM --- */
+        let selectedStars = 5;
+        let selectedAvatar = "https://media3.giphy.com/media/uSoDr54W9M3uSBiTST/giphy.gif?cid=9b38fe91ekbcmu4tnj7ssyjyeq03qvxux7g7y5i4svxlz0n6&ep=v1_gifs_search&rid=giphy.gif&ct=g";
+
+        const starBtns = document.querySelectorAll('.star-btn');
+        starBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedStars = parseInt(btn.getAttribute('data-val'));
+                starBtns.forEach(s => {
+                    s.classList.toggle('active', parseInt(s.getAttribute('data-val')) <= selectedStars);
+                });
+            });
+        });
+
+        function selectPresetAvatar(imgEl) {
+            document.querySelectorAll('.preset-img').forEach(img => img.classList.remove('selected'));
+            imgEl.classList.add('selected');
+            selectedAvatar = imgEl.src;
+            document.getElementById('cust-avatar-url').value = '';
+        }
+
+        // โหลดรีวิวที่เคยบันทึกไว้ในเบราว์เซอร์ (LocalStorage)
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedReviews = JSON.parse(localStorage.getItem('chickiepie_reviews') || '[]');
+            savedReviews.forEach(rev => renderReviewCard(rev.name, rev.avatar, rev.stars, rev.text));
+        });
+
+        function addNewReview() {
+            const nameInput = document.getElementById('cust-name');
+            const commentInput = document.getElementById('cust-comment');
+            const customAvatarInput = document.getElementById('cust-avatar-url');
+
+            const name = nameInput.value.trim();
+            const text = commentInput.value.trim();
+            const avatar = customAvatarInput.value.trim() || selectedAvatar;
+
+            if (!name || !text) {
+                showToast('กรุณากรอกชื่อและข้อความรีวิวก่อนส่งนะคะ');
+                return;
+            }
+
+            renderReviewCard(name, avatar, selectedStars, text);
+
+            // บันทึกลง LocalStorage
+            const savedReviews = JSON.parse(localStorage.getItem('chickiepie_reviews') || '[]');
+            savedReviews.push({ name, avatar, stars: selectedStars, text });
+            localStorage.setItem('chickiepie_reviews', JSON.stringify(savedReviews));
+
+            // ล้างค่าในฟอร์ม
+            nameInput.value = '';
+            commentInput.value = '';
+            customAvatarInput.value = '';
+            showToast('ขอบคุณสำหรับเครดิตและรีวิวมากๆ เลยค่า ♡');
+        }
+
+        function renderReviewCard(name, avatar, starsCount, text) {
+            const list = document.getElementById('reviews-list');
+            const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <img src="${avatar}" class="rev-avatar" onerror="this.src='https://media4.giphy.com/media/kMKaqu2cmJj2gP70dv/giphy.gif?cid=9b38fe918eltciqaom7mnb6yix9eg809omqryqilh1noflsv&ep=v1_gifs_related&rid=giphy.gif&ct=g'" alt="avatar">
+                <div class="rev-content">
+                    <div class="rev-header">
+                        <span class="rev-name">${escapeHTML(name)}</span>
+                        <span class="rev-stars">${starsStr}</span>
+                    </div>
+                    <p class="rev-text">${escapeHTML(text)}</p>
+                </div>
+            `;
+            list.appendChild(card);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        /* --- 4. SNOW / PARTICLE CANVAS --- */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        const homeSec = document.getElementById('sec-home');
+        let particles = [];
+
+        function initSnow() {
+            canvas.width = homeSec.offsetWidth;
+            canvas.height = homeSec.offsetHeight;
+            particles = [];
+            for(let i=0; i<45; i++) particles.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, s:Math.random()*2+1, sp:Math.random()*0.8+0.4, type:'snow'});
+            for(let i=0; i<12; i++) particles.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, s:Math.random()*4+2, sp:Math.random()*0.35+0.2, type:'feather', o:Math.random()*5});
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => {
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.35)';
+                ctx.beginPath();
+                if(p.type==='snow') ctx.arc(p.x, p.y, p.s, 0, Math.PI*2);
+                else { p.o+=0.01; p.x+=Math.sin(p.o)*0.5; ctx.ellipse(p.x, p.y, p.s, p.s/2, p.o, 0, Math.PI*2); }
+                ctx.fill();
+                p.y += p.sp;
+                if(p.y > canvas.height) p.y = -10;
+            });
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', initSnow);
+        initSnow();
+        drawSnow();
+    </script>
+</body>
+</html>
